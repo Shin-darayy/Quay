@@ -26,8 +26,9 @@ export interface PaymentTransactionInput {
   option?: PayOption | null;
 }
 
-function sameAsset(a: AssetRef, b: AssetRef): boolean {
-  return a.code === b.code && a.issuer === b.issuer;
+/** Same asset means same code AND same issuer: "USDC" on its own is ambiguous. */
+export function sameAsset(a: AssetRef, b: AssetRef): boolean {
+  return a.code === b.code && (a.issuer ?? null) === (b.issuer ?? null);
 }
 
 /** Whether `option` pays with another asset than the link's, and so needs a path payment. */
